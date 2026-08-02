@@ -1,0 +1,5 @@
+name: Dockge
+id: dockge
+category: infrastructure
+version_source: docker-image
+image: louislam/dockge:1

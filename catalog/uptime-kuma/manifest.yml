@@ -1,0 +1,5 @@
+name: Uptime Kuma
+id: uptime-kuma
+category: monitoring
+version_source: docker-image
+image: louislam/uptime-kuma:1

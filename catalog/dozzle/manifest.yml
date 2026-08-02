@@ -1,0 +1,5 @@
+name: Dozzle
+id: dozzle
+category: logging
+version_source: docker-image
+image: amir20/dozzle:latest

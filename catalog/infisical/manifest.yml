@@ -1,0 +1,15 @@
+name: Infisical
+id: infisical
+category: security
+version_source: release-api
+requires:
+  - PostgreSQL
+  - Redis
+secrets:
+  - ENCRYPTION_KEY
+  - AUTH_SECRET
+  - DB_CONNECTION_URI
+  - REDIS_URL
+installation:
+  mode: reviewed
+  reason: secrets must be generated before deployment

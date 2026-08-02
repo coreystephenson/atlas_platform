@@ -1,0 +1,29 @@
+type: object
+required:
+  - id
+  - name
+  - provider_type
+properties:
+  id:
+    type: string
+  name:
+    type: string
+  provider_type:
+    enum:
+      - filesystem
+      - nfs
+      - smb
+      - s3
+      - minio
+      - san
+      - nas
+  endpoint:
+    type: string
+  mount_point:
+    type: string
+  capacity_bytes:
+    type: integer
+  encryption:
+    type: boolean
+  immutable:
+    type: boolean

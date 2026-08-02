@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: ${ATLAS_POSTGRES_PASSWORD}
+      POSTGRES_DB: atlas
+    volumes:
+      - platform_postgres:/var/lib/postgresql/data
+    networks:
+      - platform
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - platform_redis:/data
+    networks:
+      - platform
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${ATLAS_MINIO_USER}
+      MINIO_ROOT_PASSWORD: ${ATLAS_MINIO_PASSWORD}
+    volumes:
+      - object_storage:/data
+    networks:
+      - platform
+
+networks:
+  platform:
+
+volumes:
+  platform_postgres:
+  platform_redis:
+  object_storage:

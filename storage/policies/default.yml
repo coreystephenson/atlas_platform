@@ -1,0 +1,17 @@
+version: 1
+classes:
+  platform:
+    encrypted: true
+    backup_required: true
+    retention_days: 30
+  client:
+    encrypted: true
+    backup_required: true
+    cross_client_isolation: strict
+  backup:
+    encrypted: true
+    immutable_preferred: true
+    retention_days: 90
+  ai:
+    encrypted: true
+    backup_required: policy-dependent

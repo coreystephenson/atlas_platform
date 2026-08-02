@@ -1,0 +1,10 @@
+name: Portainer
+id: portainer
+category: infrastructure
+version_source: docker-image
+image: portainer/portainer-ce:lts
+backup_paths:
+  - volume: portainer_data
+health:
+  type: http
+  port: 9443
