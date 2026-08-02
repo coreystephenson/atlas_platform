@@ -1,0 +1,141 @@
+openapi: 3.1.0
+info:
+  title: Atlas Control API
+  version: 1.0.0-mvp
+servers:
+  - url: https://atlas.local/api/v1
+paths:
+  /agents/register:
+    post:
+      summary: Register an Atlas Agent
+      security:
+        - registrationToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterAgentRequest'
+      responses:
+        '201':
+          description: Agent registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterAgentResponse'
+  /agents/{nodeId}/heartbeat:
+    post:
+      summary: Report node heartbeat
+      security:
+        - agentToken: []
+      parameters:
+        - $ref: '#/components/parameters/NodeId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HeartbeatRequest'
+      responses:
+        '202':
+          description: Heartbeat accepted
+  /nodes:
+    get:
+      summary: List managed nodes
+      security:
+        - userSession: []
+      responses:
+        '200':
+          description: Node list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/NodeSummary'
+  /nodes/{nodeId}:
+    get:
+      summary: Get managed node
+      security:
+        - userSession: []
+      parameters:
+        - $ref: '#/components/parameters/NodeId'
+      responses:
+        '200':
+          description: Node
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NodeSummary'
+components:
+  parameters:
+    NodeId:
+      name: nodeId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  securitySchemes:
+    registrationToken:
+      type: http
+      scheme: bearer
+    agentToken:
+      type: http
+      scheme: bearer
+    userSession:
+      type: apiKey
+      in: cookie
+      name: atlas_session
+  schemas:
+    RegisterAgentRequest:
+      type: object
+      required: [hostname, osName, osVersion, architecture, agentVersion]
+      properties:
+        hostname: { type: string, minLength: 1, maxLength: 253 }
+        osName: { type: string }
+        osVersion: { type: string }
+        architecture: { type: string }
+        agentVersion: { type: string }
+        primaryIp: { type: string }
+        virtualizationType: { type: string }
+    RegisterAgentResponse:
+      type: object
+      required: [nodeId, resourceCode, agentToken, heartbeatIntervalSeconds]
+      properties:
+        nodeId: { type: string, format: uuid }
+        resourceCode: { type: string }
+        agentToken: { type: string }
+        heartbeatIntervalSeconds: { type: integer, minimum: 15 }
+    HeartbeatRequest:
+      type: object
+      required:
+        - recordedAt
+        - uptimeSeconds
+        - cpuPercent
+        - memoryUsedBytes
+        - memoryTotalBytes
+        - diskUsedBytes
+        - diskTotalBytes
+      properties:
+        recordedAt: { type: string, format: date-time }
+        uptimeSeconds: { type: integer, minimum: 0 }
+        cpuPercent: { type: number, minimum: 0, maximum: 100 }
+        memoryUsedBytes: { type: integer, minimum: 0 }
+        memoryTotalBytes: { type: integer, minimum: 1 }
+        diskUsedBytes: { type: integer, minimum: 0 }
+        diskTotalBytes: { type: integer, minimum: 1 }
+    NodeSummary:
+      type: object
+      required: [id, resourceCode, hostname, status]
+      properties:
+        id: { type: string, format: uuid }
+        resourceCode: { type: string }
+        hostname: { type: string }
+        status: { type: string, enum: [online, offline, degraded, unknown] }
+        primaryIp: { type: string }
+        osName: { type: string }
+        osVersion: { type: string }
+        dockerVersion: { type: string }
+        agentVersion: { type: string }
+        lastSeenAt: { type: string, format: date-time }

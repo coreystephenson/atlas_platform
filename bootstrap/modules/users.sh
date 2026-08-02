@@ -17,6 +17,15 @@ create_atlas_user() {
     install -d -m 0700 -o "$ATLAS_USER" -g "$ATLAS_USER" \
         "/home/${ATLAS_USER}/.ssh"
 
-    warn "The temporary password is '${ATLAS_INITIAL_PASSWORD}'. Change it immediately."
-    warn "Docker group membership grants root-equivalent access."
+    cat > "/home/${ATLAS_USER}/.profile.docker-note" <<'EOF'
+The atlas account belongs to the docker group. Docker group membership provides
+root-equivalent access to this host.
+EOF
+
+    chown "$ATLAS_USER:$ATLAS_USER" \
+        "/home/${ATLAS_USER}/.profile.docker-note"
+    chmod 0600 "/home/${ATLAS_USER}/.profile.docker-note"
+
+    warn "Temporary local password: '${ATLAS_INITIAL_PASSWORD}'"
+    warn "Change it immediately after first login with: passwd ${ATLAS_USER}"
 }

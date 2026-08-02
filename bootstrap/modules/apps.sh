@@ -3,9 +3,16 @@
 deploy_stack() {
     local name="$1"
     local compose_file="$2"
-    install -d -m 0755 "$DOCKER_ROOT/stacks/$name"
-    cp "$compose_file" "$DOCKER_ROOT/stacks/$name/compose.yml"
-    docker compose -f "$DOCKER_ROOT/stacks/$name/compose.yml" up -d
+    local target="$DOCKER_ROOT/stacks/$name"
+
+    install -d -m 0755 "$target"
+    cp "$compose_file" "$target/compose.yml"
+    chown -R "$ATLAS_USER:$ATLAS_USER" "$target"
+
+    docker compose -f "$target/compose.yml" pull
+    docker compose -f "$target/compose.yml" up -d
+
+    ok "Deployed $name"
 }
 
 install_optional_apps() {
@@ -14,9 +21,6 @@ install_optional_apps() {
 
     [[ "$INSTALL_PORTAINER" == "true" ]] && \
         deploy_stack portainer "$catalog_root/portainer/compose.yml"
-
-    [[ "$INSTALL_INFISICAL" == "true" ]] && \
-        warn "Infisical requires generated secrets and a reviewed environment file. See catalog/infisical."
 
     [[ "$INSTALL_UPTIME_KUMA" == "true" ]] && \
         deploy_stack uptime-kuma "$catalog_root/uptime-kuma/compose.yml"
@@ -29,4 +33,14 @@ install_optional_apps() {
 
     [[ "$INSTALL_HOMEPAGE" == "true" ]] && \
         deploy_stack homepage "$catalog_root/homepage/compose.yml"
+
+    if [[ "$INSTALL_INFISICAL" == "true" ]]; then
+        warn "Infisical is staged but not auto-started until secrets are generated."
+        install -d -m 0755 "$DOCKER_ROOT/stacks/infisical"
+        cp "$catalog_root/infisical/compose.yml.example" \
+            "$DOCKER_ROOT/stacks/infisical/compose.yml"
+        cp "$catalog_root/infisical/README.md" \
+            "$DOCKER_ROOT/stacks/infisical/README.md"
+        chown -R "$ATLAS_USER:$ATLAS_USER" "$DOCKER_ROOT/stacks/infisical"
+    fi
 }

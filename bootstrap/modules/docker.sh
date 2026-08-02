@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 install_docker() {
-    log "Installing Docker Engine from Docker's official repository"
+    log "Installing Docker Engine"
 
     for pkg in docker.io docker-doc docker-compose docker-compose-v2 \
                podman-docker containerd runc; do
@@ -9,8 +9,11 @@ install_docker() {
     done
 
     install -m 0755 -d /etc/apt/keyrings
-    curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
-        -o /etc/apt/keyrings/docker.asc
+
+    if [[ ! -s /etc/apt/keyrings/docker.asc ]]; then
+        curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
+            -o /etc/apt/keyrings/docker.asc
+    fi
     chmod a+r /etc/apt/keyrings/docker.asc
 
     local arch codename
@@ -27,10 +30,16 @@ Signed-By: /etc/apt/keyrings/docker.asc
 EOF
 
     apt-get update
-    apt-get install -y docker-ce docker-ce-cli containerd.io \
-        docker-buildx-plugin docker-compose-plugin
+    apt-get install -y \
+        containerd.io \
+        docker-buildx-plugin \
+        docker-ce \
+        docker-ce-cli \
+        docker-compose-plugin
 
-    install -d -m 0755 /etc/docker "$DOCKER_ROOT"
+    install -d -m 0755 /etc/docker "$DOCKER_ROOT/data" "$DOCKER_ROOT/stacks"
+
+    backup_file /etc/docker/daemon.json
 
     cat > /etc/docker/daemon.json <<EOF
 {
@@ -48,9 +57,12 @@ EOF
 EOF
 
     dockerd --validate --config-file=/etc/docker/daemon.json
+
+    systemctl daemon-reload
     systemctl enable --now docker
     systemctl restart docker
 
-    docker version
-    docker compose version
+    docker version >/dev/null
+    docker compose version >/dev/null
+    ok "Docker Engine and Compose are ready"
 }

@@ -16,7 +16,7 @@ This repository is the canonical source for:
 
 ## Status
 
-**Version:** 0.1.0 foundation  
+**Version:** 0.2.0 bootstrap-complete  
 **Milestone:** Sprint 1 — Repository, architecture, bootstrap, and skeleton services
 
 ## Core design decisions
@@ -76,3 +76,29 @@ tests/            Automated tests
 - Optional Dockge
 - Optional Homepage
 - Security updates, health scripts, cleanup, and backup timers
+
+
+## Architecture status
+
+The v1 architecture required to implement the MVP is now complete. The canonical
+documents are:
+
+- `docs/SYSTEM-DESIGN.md`
+- `docs/DATA-MODEL.md`
+- `docs/API.md`
+- `docs/openapi/atlas-control-v1.yaml`
+- `docs/AGENT-PROTOCOL.md`
+- `docs/AUTHORIZATION.md`
+- `docs/PLUGIN-CONTRACT.md`
+- `docs/DEPLOYMENT.md`
+- `docs/MVP.md`
+
+Further architecture work is deferred unless implementation reveals a blocking issue.
+The next milestone is working end-to-end node registration.
+
+
+## Bootstrap milestone
+
+Atlas Bootstrap v0.2.0 is functionally complete for the MVP. It now provisions a
+managed Docker host, installs the Atlas Agent, configures Control Center
+registration, validates the result, and supports safe reruns.

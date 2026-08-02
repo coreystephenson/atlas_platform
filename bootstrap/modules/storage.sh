@@ -22,21 +22,38 @@ storage_classes:
   platform:
     mount: ${ATLAS_ROOT}/platform
     purpose: platform-state
+    ownership: atlas-platform
   client:
     mount: ${ATLAS_ROOT}/client-data
     purpose: client-owned-data
+    ownership: external
+    expected_provider: centralized-storage
   backup:
     mount: ${ATLAS_ROOT}/backups
     purpose: backups-and-archives
+    ownership: backup-system
   ai:
     mount: ${ATLAS_ROOT}/ai-data
     purpose: models-datasets-and-cache
+    ownership: ai-platform
+EOF
+
+    cat > "$ATLAS_ROOT/config/storage-provider.example.yml" <<'EOF'
+version: 1
+provider:
+  id: replace-me
+  name: Central Client Storage
+  type: nfs
+  endpoint: storage.internal:/client-data
+  mount_point: /atlas/client-data
+  encryption: true
+  credential_reference: infisical://storage/client-data
 EOF
 
     chown -R "$ATLAS_USER:$ATLAS_USER" \
         "$ATLAS_ROOT/config" \
         "$DOCKER_ROOT/stacks"
 
-    warn "Client data mount points are created but not populated."
-    warn "Attach centralized NAS, SAN, NFS, SMB, or object storage separately."
+    warn "Client data storage is intentionally not provisioned on this host."
+    warn "Mount centralized storage at ${ATLAS_ROOT}/client-data when ready."
 }

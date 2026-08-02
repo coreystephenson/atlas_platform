@@ -1,5 +1,37 @@
 # Changelog
 
+## [0.2.0] - 2026-08-02
+
+### Added
+
+- Completed MVP bootstrap implementation
+- Preflight validation and disk-space checks
+- Idempotent step tracking
+- Bootstrap logging and configuration backups
+- Base package and unattended-upgrade configuration
+- Robust Docker installation and validation
+- Atlas storage layout and centralized client-data mount target
+- Atlas Agent build, install, configuration, and systemd service
+- Control Center URL and registration-token prompts
+- Functional Agent registration and heartbeat daemon
+- Final host validation and readiness report
+
+## [0.1.1] - 2026-08-02
+
+### Added
+
+- Completed MVP system design
+- Canonical data model and baseline PostgreSQL migration
+- OpenAPI MVP contract
+- Agent identity, heartbeat, and offline protocol
+- Authentication and authorization model
+- Plugin contract
+- Deployment topology
+- MVP scope and acceptance test
+- Resource identity ADR
+- Report-only MVP agent ADR
+- Centralized client-data storage ADR
+
 ## [0.1.0] - 2026-08-02
 
 ### Added
