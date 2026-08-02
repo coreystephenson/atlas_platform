@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.0] - 2026-08-02
+
+### Added
+
+- Working PostgreSQL-backed Control Center
+- Automatic migrations
+- One-time registration tokens
+- Agent registration and permanent credentials
+- Heartbeat persistence and online/offline status
+- Internal web dashboard
+- Docker Compose deployment and PowerShell token helper
+
 ## [0.2.0] - 2026-08-02
 
 ### Added

@@ -16,7 +16,7 @@ This repository is the canonical source for:
 
 ## Status
 
-**Version:** 0.2.0 bootstrap-complete  
+**Version:** 0.3.0 working Control Center vertical slice
 **Milestone:** Sprint 1 — Repository, architecture, bootstrap, and skeleton services
 
 ## Core design decisions
@@ -102,3 +102,8 @@ The next milestone is working end-to-end node registration.
 Atlas Bootstrap v0.2.0 is functionally complete for the MVP. It now provisions a
 managed Docker host, installs the Atlas Agent, configures Control Center
 registration, validates the result, and supports safe reruns.
+
+
+## v0.3.0 working path
+
+Deploy the Control Center, create a one-time registration token, run Bootstrap on an Ubuntu node, and the node appears in the internal dashboard after registration and heartbeat.

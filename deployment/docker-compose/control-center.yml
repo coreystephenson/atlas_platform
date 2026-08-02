@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: ${ATLAS_POSTGRES_PASSWORD}
+      POSTGRES_DB: atlas
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlas -d atlas"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes: [atlas_postgres:/var/lib/postgresql/data]
+  control-center:
+    build: ../../control-center/api
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Atlas: Host=postgres;Database=atlas;Username=atlas;Password=${ATLAS_POSTGRES_PASSWORD}
+      Atlas__AdminKey: ${ATLAS_ADMIN_KEY}
+    depends_on:
+      postgres: {condition: service_healthy}
+    ports: ["${ATLAS_HTTP_PORT:-8088}:8080"]
+volumes: {atlas_postgres: {}}
