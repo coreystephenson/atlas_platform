@@ -16,7 +16,7 @@ This repository is the canonical source for:
 
 ## Status
 
-**Version:** 0.3.0 working Control Center vertical slice
+**Version:** 0.4.0 unified installer
 **Milestone:** Sprint 1 — Repository, architecture, bootstrap, and skeleton services
 
 ## Core design decisions
@@ -121,3 +121,19 @@ Set-ExecutionPolicy -Scope Process Bypass
 The script generates deployment secrets, starts the Control Center, waits for
 readiness, creates the first registration token, and prints the values required
 by Ubuntu Bootstrap.
+
+
+## Unified installation
+
+On Ubuntu Server:
+
+```bash
+cd ~/atlas_platform
+chmod +x install.sh
+sudo ./install.sh
+```
+
+Select either:
+
+1. Atlas Control Center
+2. Managed Server

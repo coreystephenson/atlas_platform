@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.4.0] - 2026-08-02
+
+### Added
+
+- Unified root-level Ubuntu installer
+- Control Center or Managed Server role selection
+- Single-command Atlas Control Center deployment
+- Automatic Docker installation
+- Automatic persistent secret generation
+- Automatic PostgreSQL, API, and Dashboard deployment
+- Initial managed-node registration-token generation
+- Control Center status and update helpers
+- Virtualization guest-tool installation during Control deployment
+- Persistent Control Center installation metadata
+
 ## [0.3.1] - 2026-08-02
 
 ### Added
